@@ -6,7 +6,9 @@ An exploratory pandas analysis of about 30,000 ASOS fashion listings. It asks on
 
 Every product page lists its sizes and marks the unavailable ones as `Out of stock`. The notebook counts those sizes for each product, works out a stockout rate, and multiplies by price. The result is a rough "phantom revenue" figure, which is then compared across brands.
 
-> **Status: work in progress.** The loading, brand extraction and stockout calculations are written. The final calculation cell had not been run yet, and there are no charts so far (see [Roadmap](#roadmap)).
+> **Answer: about £1.19M** of potential sales sits behind out-of-stock sizes across 15,443 full-price products. ASOS's own label accounts for 39% of it, and UK sizes 12–18 and items under £20 sell out most often.
+>
+> **Status:** first pass complete. The notebook runs top to bottom with charts and findings. The data-quality fixes in the [Roadmap](#roadmap) are the next step.
 
 ---
 
@@ -44,15 +46,23 @@ Every product page lists its sizes and marks the unavailable ones as `Out of sto
 
 ---
 
-## Results so far
+## Results
 
-These figures come from running all four notebook cells, including the final one, which the saved notebook hasn't run yet:
+From the executed notebook. Counts use unique SKUs (15,443), so repeated listings aren't counted twice.
 
-- **53.6%** of listings have at least one size out of stock.
-- Total "phantom revenue" across the 15,899 listings is **about £1.22M** (about £1.19M after removing repeated product codes).
-- **ASOS's own label** makes up about 30% of listings and has the largest total (about £468K), simply because it has the most products. Among the big brands (300+ listings), **New Look** has the highest average stockout rate: about 42% of its sizes are unavailable. The smaller COLLUSION line (76 listings) is higher still, at about 54%.
+- **53.9%** of products have at least one size out of stock; on average **27%** of a product's sizes are unavailable.
+- Total phantom revenue is **£1,192,053** (£1,216,596 before removing repeated SKUs).
+- **ASOS's own label: 39% of the total (about £468K).** This is mostly because it carries the most products. Its stockout rate (28%) is close to the average.
+- **Highest stockout rates** among brands with 100+ products: **New Look (42%)** and **Reclaimed Vintage (42%)**. Nike, adidas and the Collusion / ASOS exclusives are the lowest, at 19–23%.
+- **Mid-to-large sizes sell out most:** UK 12–18 are out of stock in 30–32% of listings, compared with 24–26% for UK 4–10.
+- **Cheaper items sell out more:** 61% of products under £20 have a missing size, falling to 46% for products over £60.
 
-Top listings by phantom revenue (output of the last cell):
+| | |
+|---|---|
+| ![Phantom revenue by brand](figures/phantom_revenue_by_brand.png) | ![Stockout rate by brand](figures/stockout_rate_by_brand.png) |
+| ![Stockouts by UK size](figures/stockout_by_size.png) | ![Stockouts by price band](figures/stockout_by_price.png) |
+
+Top individual listings by phantom revenue:
 
 | Brand | Product | Price | Sizes OOS | Phantom revenue |
 |---|---|---:|---:|---:|
@@ -86,8 +96,8 @@ Fixing these is the next piece of work. They are listed so the current numbers a
 - [ ] Remove repeated product codes before adding up totals
 - [ ] Standardise colours (`BLACK` / `Black` → `black`)
 - [ ] Work out a product category from the title (coat, dress, jeans, …)
-- [ ] Charts: phantom revenue and stockout rate by brand; stockouts by size (do the smallest and largest sizes sell out first?); price vs. stockout rate
-- [ ] Write up key findings at the end of the notebook
+- [x] Charts: phantom revenue and stockout rate by brand, stockouts by size, stockouts by price band
+- [x] Write up key findings at the end of the notebook
 
 ---
 
@@ -108,11 +118,12 @@ and put it next to `data.ipynb`. It's listed in `.gitignore`, so it won't be com
 
 ```
 ASOS Analysis/
-├── data.ipynb          # analysis notebook
+├── data.ipynb          # analysis notebook (executed, with findings)
+├── figures/            # charts saved by the notebook
 ├── products_asos.csv   # raw dataset: download from Kaggle (git-ignored)
 ├── requirements.txt    # Python dependencies
 ├── .gitignore
 └── README.md
 ```
 
-**Tools:** Python, pandas, matplotlib and seaborn (seaborn and matplotlib are imported for the planned charts).
+**Tools:** Python, pandas, matplotlib and seaborn.
